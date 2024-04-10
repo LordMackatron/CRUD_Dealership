@@ -9,3 +9,18 @@ Necessary Dependencies: Database Navigator MySql-connector 8.0 or ^ MySQL-Connec
 Established connection from main.py to MySQL
 # insert screenshot from output window showing db connection is successful
 
+Created database from main.py
+# insert screenshot of db creation from output window from pycharm
+# insert screenshot from mysql showing db was created
+
+
+created data tables for database
+# insert screenshot of tables being created successfully in PyCharm
+# insert screenshot of actual tables in MySQL
+
+Populated Data Tables with information
+# insert screenshot of each table being populated with data
+
+
+Reading information from data tables in main.py
+# insert screenshot of data tables being read in main.py(all 4)
