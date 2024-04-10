@@ -3,6 +3,8 @@
 import mysql.connector
 from mysql.connector import Error
 
+import create_database_query
+
 def create_server_connection(host_name, user_name, user_password):
     connection = None
     try:
@@ -17,4 +19,14 @@ def create_server_connection(host_name, user_name, user_password):
 
     return connection
 
-create_server_connection("localhost", "root", "student")
+def create_database(connection, query):
+    cursor = connection.cursor()
+    try:
+        cursor.execute(query)
+        print("Database Created Successfully!!")
+    except Error as err:
+        print(f"Error {err}")
+
+connection = create_server_connection("localhost", "root", "student")
+
+create_database(connection, create_database_query.create_database_query)
