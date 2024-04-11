@@ -5,6 +5,7 @@ from mysql.connector import Error
 
 import create_database_query
 import table_creation_queries
+import populating_dealership_data_tables
 
 def create_server_connection(host_name, user_name, user_password, db_name):
     connection = None
@@ -40,7 +41,10 @@ def execute_query(connection, query):
 
 connection = create_server_connection("localhost", "root", "student", "Exotic_Dealership")
 
-execute_query(connection, table_creation_queries.create_coupe_table)
-execute_query(connection, table_creation_queries.create_sedan_table)
-execute_query(connection, table_creation_queries.create_truck_suv_table)
-execute_query(connection, table_creation_queries.create_dealership_staff_table)
+execute_query(connection, populating_dealership_data_tables.populate_coupe_table)
+execute_query(connection, populating_dealership_data_tables.populate_sedan_table)
+execute_query(connection, populating_dealership_data_tables.populate_truck_suv_table)
+execute_query(connection, populating_dealership_data_tables.populate_staff_table)
+
+
+
