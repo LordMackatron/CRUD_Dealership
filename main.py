@@ -6,6 +6,7 @@ from mysql.connector import Error
 import create_database_query
 import table_creation_queries
 import populating_dealership_data_tables
+import reading_data_table_queries
 
 def create_server_connection(host_name, user_name, user_password, db_name):
     connection = None
@@ -39,12 +40,37 @@ def execute_query(connection, query):
     except Error as err:
         print(f"Error {err}")
 
+def read_query(connection, query):
+    cursor = connection.cursor()
+    result = None
+    try:
+        cursor.execute(query)
+        result = cursor.fetchall()
+        return result
+    except Error as err:
+        print(f"Error {err}")
+
 connection = create_server_connection("localhost", "root", "student", "Exotic_Dealership")
 
-execute_query(connection, populating_dealership_data_tables.populate_coupe_table)
-execute_query(connection, populating_dealership_data_tables.populate_sedan_table)
-execute_query(connection, populating_dealership_data_tables.populate_truck_suv_table)
-execute_query(connection, populating_dealership_data_tables.populate_staff_table)
+coupe_models = read_query(connection, reading_data_table_queries.display_coupe_models_table)
+for coupe_data in coupe_models:
+    print(coupe_data)
+print()
+
+sedan_models = read_query(connection, reading_data_table_queries.display_sedan_table)
+for sedan_data in sedan_models:
+    print(sedan_data)
+print()
+
+truck_suv_models = read_query(connection, reading_data_table_queries.display_truck_suv_table)
+for truck_suv_data in truck_suv_models:
+    print(truck_suv_data)
+print()
+
+dealership_staff = read_query(connection, reading_data_table_queries.display_dealership_Staff_table)
+for staff_data in dealership_staff:
+    print(staff_data)
+print()
 
 
 
