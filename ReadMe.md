@@ -13,7 +13,6 @@ Created database from main.py
 # insert screenshot of db creation from output window from pycharm
 # insert screenshot from mysql showing db was created
 
-
 created data tables for database
 # insert screenshot of tables being created successfully in PyCharm
 # insert screenshot of actual tables in MySQL
@@ -21,6 +20,9 @@ created data tables for database
 Populated Data Tables with information
 # insert screenshot of each table being populated with data
 
-
 Reading information from data tables in main.py
 # insert screenshot of data tables being read in main.py(all 4)
+
+Update the position & salary of your first employee to RVP(Regional Vice President) with a salary of 175000
+# insert screenshot
+

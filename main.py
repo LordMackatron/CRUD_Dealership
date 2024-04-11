@@ -7,6 +7,7 @@ import create_database_query
 import table_creation_queries
 import populating_dealership_data_tables
 import reading_data_table_queries
+import queries_for_updating_tables
 
 def create_server_connection(host_name, user_name, user_password, db_name):
     connection = None
@@ -52,20 +53,8 @@ def read_query(connection, query):
 
 connection = create_server_connection("localhost", "root", "student", "Exotic_Dealership")
 
-coupe_models = read_query(connection, reading_data_table_queries.display_coupe_models_table)
-for coupe_data in coupe_models:
-    print(coupe_data)
-print()
-
-sedan_models = read_query(connection, reading_data_table_queries.display_sedan_table)
-for sedan_data in sedan_models:
-    print(sedan_data)
-print()
-
-truck_suv_models = read_query(connection, reading_data_table_queries.display_truck_suv_table)
-for truck_suv_data in truck_suv_models:
-    print(truck_suv_data)
-print()
+execute_query(connection, queries_for_updating_tables.dealership_staff_table_update_01)
+execute_query(connection, queries_for_updating_tables.dealership_staff_table_update_02)
 
 dealership_staff = read_query(connection, reading_data_table_queries.display_dealership_Staff_table)
 for staff_data in dealership_staff:
